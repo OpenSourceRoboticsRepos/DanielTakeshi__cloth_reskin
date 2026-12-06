@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/fetch_data.sh, docker/run_demo.sh, docker/load_and_predict.py
 base_image: python:3.8-slim
-gpu_required: no
+gpu_required: "no"
 data: downloaded authors' ReSkin dataset (4.9 GB tar.gz streamed at build time; only 66 reskin_data_cmd.csv files kept, 8.4 MB)
 demo: paper's kNN layer classifier, 100-fold episode-split evaluation + --train_all export + joblib reload/predict
 run_command: docker build --progress=plain -t osrr/danieltakeshi__cloth_reskin:demo . && docker run --rm --name osrr_cloth_reskin osrr/danieltakeshi__cloth_reskin:demo
 result: success
-result_detail: kNN 100 folds: Avg Balanced Acc 0.8357 +/- 0.06 (identical to README / paper 0.84 +/- 0.06, same confusion matrix); train_all model size 18838 as in README
+result_detail: "kNN 100 folds: Avg Balanced Acc 0.8357 +/- 0.06 (identical to README / paper 0.84 +/- 0.06, same confusion matrix); train_all model size 18838 as in README"
 fixes: data path hardcoded to /data/seita/tactile_cloth -> dataset placed at that path in the image; 4.9 GB tarball streamed through tar keeping only CSVs; opencv-python-headless instead of opencv-python; pinned early-2022 numpy/sklearn
 image_size: 670 MB
 build_minutes: 10
 work_minutes: 25
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
