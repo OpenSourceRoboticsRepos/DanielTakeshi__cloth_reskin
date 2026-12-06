@@ -73,7 +73,8 @@ All values are identical to the README's reference output (seed 1), including th
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/DanielTakeshi__cloth_reskin
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/DanielTakeshi__cloth_reskin.git
+cd DanielTakeshi__cloth_reskin
 docker build --progress=plain -t osrr/danieltakeshi__cloth_reskin:demo .
 docker run --rm --name osrr_cloth_reskin osrr/danieltakeshi__cloth_reskin:demo
 # other classifiers / fewer folds:
